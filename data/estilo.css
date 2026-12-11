@@ -1,0 +1,209 @@
+/* Paleta tomada del papel de electrocardiograma: fondo rosado claro,
+ * cuadrícula roja tenue y trazo en tinta azul oscura. */
+:root {
+  --papel: #fbf6f4;
+  --grilla-fina: #f3d9d3;
+  --grilla-gruesa: #e6aca1;
+  --tinta: #1d2b3a;
+  --tinta-suave: #5d6470;
+  --alerta: #b3261e;
+  --calma: #2f6f62;
+  --superficie: #ffffff;
+  --radio-tira: 4px;
+  --fuente: "Avenir Next", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  padding: 1rem 1.5rem .5rem;
+}
+
+h1 { font-size: 1.25rem; font-weight: 600; margin: 0; letter-spacing: .01em; }
+
+.enlace { margin: 0; font-size: .95rem; color: var(--tinta-suave); }
+.enlace::before {
+  content: ""; display: inline-block; width: .6rem; height: .6rem; border-radius: 50%;
+  margin-right: .45rem; background: var(--grilla-gruesa); vertical-align: .05rem;
+}
+.enlace[data-estado="conectado"]::before { background: var(--calma); }
+
+main { padding: 0 1.5rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+/* ---- La tira de ECG: el elemento protagonista ---- */
+.tira {
+  position: relative;
+  background: var(--superficie);
+  border: 1px solid var(--grilla-gruesa);
+  border-radius: var(--radio-tira);
+  overflow: hidden;
+}
+#ecg { display: block; width: 100%; height: clamp(220px, 38vh, 380px); }
+
+.lectura-fc {
+  position: absolute; top: .5rem; right: 1rem;
+  display: flex; align-items: baseline; gap: .35rem;
+  background: rgba(255, 255, 255, .85); padding: .1rem .6rem; border-radius: 3px;
+}
+.fc-valor {
+  font-size: clamp(3rem, 8vw, 5rem); font-weight: 300; line-height: 1;
+  font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+.fc-unidad { font-size: 1rem; color: var(--tinta-suave); }
+
+.calidad {
+  position: absolute; left: 1rem; bottom: .5rem; margin: 0;
+  font-size: .9rem; padding: .15rem .55rem; border-radius: 3px;
+  background: rgba(255, 255, 255, .9); color: var(--tinta-suave);
+}
+.calidad[data-clase="0"] { color: var(--calma); }
+.calidad[data-clase="1"], .calidad[data-clase="2"], .calidad[data-clase="3"] {
+  color: var(--superficie); background: var(--alerta);
+}
+
+/* ---- Paneles ---- */
+.paneles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.panel { padding: .25rem 0; border-top: 2px solid var(--tinta); }
+.panel h2 { font-size: 1rem; font-weight: 600; margin: .5rem 0 .75rem; }
+
+.presion { font-size: 2.4rem; font-weight: 300; margin: 0; font-variant-numeric: tabular-nums; }
+.presion small { font-size: .9rem; color: var(--tinta-suave); }
+.detalle { margin: .25rem 0; color: var(--tinta-suave); font-size: .92rem; }
+.aviso { margin: .75rem 0 0; font-size: .82rem; color: var(--tinta-suave); font-style: italic; }
+
+.datos { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; margin: 0; }
+.datos dt { color: var(--tinta-suave); }
+.datos dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+/* ---- Alarmas ---- */
+.alarmas { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; }
+.alarma {
+  display: grid; grid-template-columns: 1fr auto; gap: .1rem .75rem; align-items: center;
+  padding: .55rem 0; border-bottom: 1px solid var(--grilla-fina);
+}
+.alarma-nombre { font-weight: 600; }
+.alarma-meta { grid-column: 1; font-size: .85rem; color: var(--tinta-suave); }
+.alarma[data-estado="activa"] .alarma-nombre { color: var(--alerta); }
+.alarma[data-estado="finalizada"] { opacity: .65; }
+
+button {
+  font: inherit; font-size: .9rem; cursor: pointer;
+  padding: .35rem .8rem; border-radius: 3px;
+  border: 1px solid var(--alerta); background: var(--alerta); color: var(--superficie);
+}
+button:hover { filter: brightness(1.08); }
+button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+button:disabled { opacity: .55; cursor: default; filter: none; }
+#b-medir { background: var(--tinta); border-color: var(--tinta); }
+
+@media (max-width: 600px) {
+  .barra, main { padding-left: 1rem; padding-right: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ---- Navegación entre el monitoreo y el reporte ---- */
+.navegacion a { color: var(--tinta); font-size: .95rem; }
+
+/* ---- Reporte de la sesión ---- */
+.reporte .aviso { margin: 0 0 1rem; }
+.panel-ancho { margin-top: 1.5rem; }
+#r-grafico { display: block; width: 100%; height: 240px; background: var(--superficie);
+             border: 1px solid var(--grilla-gruesa); border-radius: var(--radio-tira); }
+.barras { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.barras li { display: grid; grid-template-columns: 11rem 1fr 4.5rem; align-items: center; gap: .6rem; font-size: .92rem; }
+.barra-fondo { height: .7rem; background: var(--grilla-fina); border-radius: 2px; overflow: hidden; }
+.barra-relleno { display: block; height: 100%; background: var(--tinta-suave); }
+.barras li[data-clase="0"] .barra-relleno { background: var(--calma); }
+.barras li[data-clase="1"] .barra-relleno, .barras li[data-clase="2"] .barra-relleno,
+.barras li[data-clase="3"] .barra-relleno { background: var(--alerta); }
+.barra-valor { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla-contenedor { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tabla th, .tabla td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--grilla-fina); }
+.tabla th { color: var(--tinta-suave); font-weight: 600; }
+.tabla tr[data-prioridad="alta"] td:nth-child(2) { color: var(--alerta); font-weight: 600; }
+.acciones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+@media print {
+  .acciones, .navegacion, .enlace { display: none; }
+  body { background: #fff; }
+}
+
+/* ---- Aviso de estado ALARMA (FSM de demostración) ---- */
+.aviso-alarma {
+  margin: 0 1.5rem 1rem; padding: .7rem 1rem; border-radius: var(--radio-tira);
+  background: var(--alerta); color: #fff; font-weight: 600;
+}
+.aviso-alarma[data-confirmada="no"]:not(.aviso-com) { animation: latido-aviso 1s ease-in-out infinite; }
+.aviso-alarma[data-confirmada="si"] { background: #7a2a24; }
+@keyframes latido-aviso { 50% { filter: brightness(1.25); } }
+@media (prefers-reduced-motion: reduce) { .aviso-alarma { animation: none !important; } }
+
+/* ---- Presión arterial (V5; V6: botón Medir y aviso si no empezó) ---- */
+.aviso-medir { margin: .4rem 0; padding: .4rem .6rem; border-left: 3px solid #b3261e; font-size: .88rem;
+               color: var(--tinta); background: var(--superficie); }
+.medicion { margin: .5rem 0; font-size: .95rem; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.medicion[data-fase="1"], .medicion[data-fase="2"], .medicion[data-fase="3"], .medicion[data-fase="4"] {
+  padding: .45rem .7rem; border-radius: 3px; background: var(--tinta); color: var(--superficie); font-weight: 600;
+}
+.pa-curva { display: block; width: 100%; height: clamp(240px, 35vh, 360px); margin: .5rem 0; background: var(--superficie);
+            border: 1px solid var(--grilla-gruesa); border-radius: var(--radio-tira); }
+.pa-curva[hidden], [hidden] { display: none !important; }   /* display: block no debe ganarle a hidden */
+/* V12: el panel de presión ocupa dos columnas en pantallas anchas (curva más grande) */
+@media (min-width: 900px) { .panel-presion { grid-column: span 2; } }
+.aviso-com { background: #5d4037; }
+.pa-historial { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .88rem; }
+.pa-historial li { display: flex; justify-content: space-between; gap: .75rem; padding: .25rem 0;
+                   border-bottom: 1px solid var(--grilla-fina); font-variant-numeric: tabular-nums; }
+.pa-historial li[data-ok="no"] { color: var(--tinta-suave); }
+.pa-historial li[data-aviso] span:last-child { color: #8a4b00; }
+.pa-aviso { margin: .4rem 0; padding: .4rem .6rem; border-left: 3px solid #c77700; font-size: .88rem;
+            background: #fff4e0; color: #5c3200; }
+.acciones-pa { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 0; }
+button.secundario { background: transparent; color: var(--tinta); border-color: var(--tinta); }
+button.secundario[data-confirmar="si"] { background: var(--tinta); color: var(--superficie); }
+
+/* ---- Batería (V5): indicador en la barra y detalle en Equipo ---- */
+.bat-barra { margin: 0; display: flex; align-items: center; gap: .45rem; font-size: .95rem;
+             color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.bat-icono { position: relative; width: 1.9rem; height: .95rem; border: 2px solid currentColor;
+             border-radius: 3px; padding: 1px; }
+.bat-icono::after { content: ""; position: absolute; right: -5px; top: 25%; width: 3px; height: 50%;
+                    background: currentColor; border-radius: 0 2px 2px 0; }
+.bat-nivel { display: block; height: 100%; width: 0; background: var(--calma); border-radius: 1px; }
+.bat-barra[data-estado="ok"] { color: var(--tinta); }
+.bat-barra[data-estado="media"] .bat-nivel { background: #b7791f; }
+.bat-barra[data-estado="baja"] { color: var(--alerta); font-weight: 600; }
+.bat-barra[data-estado="baja"] .bat-nivel { background: var(--alerta); }
+#bateria[data-estado="baja"] { color: var(--alerta); font-weight: 600; }
+
+/* ---- V10: datos acumulados en el cuidador ---- */
+.cobertura { display: block; width: 100%; height: 28px; margin-top: .75rem; background: var(--superficie);
+             border: 1px solid var(--grilla-gruesa); border-radius: var(--radio-tira); }
+.ecg-continuo { display: block; width: 100%; height: 220px; background: var(--superficie);
+                border: 1px solid var(--grilla-gruesa); border-radius: var(--radio-tira); }
+.muestra { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; vertical-align: -.1rem; margin: 0 .25rem 0 .6rem; }
+.m-rec, .m-sd { background: var(--calma); }
+.m-vivo { background: var(--tinta); }
+.m-aus { background: var(--tinta-suave); }
+.m-fal { background: var(--grilla-fina); border: 1px solid var(--alerta); }

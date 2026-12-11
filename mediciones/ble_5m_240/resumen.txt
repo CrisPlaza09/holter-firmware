@@ -1,0 +1,7 @@
+Resumen de D:\u\semestre10\capstone\holter\mediciones\ble_5m_240
+
+  BLE — 77 s, 73 con datos
+    throughput     prom 32.86 kB/s  mín 26.50  máx 35.85
+    bloques OK 4617, CRC malos 0, perdidos 0
+    RSSI prom -76 dBm; MTU 247; intervalo de conexión 15.00 ms
+    descarga de 50 MB (24 h) a este ritmo: 25 min

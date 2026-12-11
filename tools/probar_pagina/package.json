@@ -1,0 +1,11 @@
+{
+  "name": "probar-pagina-holter",
+  "private": true,
+  "description": "Prueba la página del nodo cuidador (data/) con mensajes generados por la cadena real",
+  "scripts": {
+    "test": "node probar_pagina.js && node probar_reporte.js && node probar_presion.js && node probar_bateria.js && node probar_inflado.js && node probar_acumulado.js && node probar_v12.js"
+  },
+  "dependencies": {
+    "jsdom": "^26.0.0"
+  }
+}

@@ -1,0 +1,6 @@
+medicion,fecha,holter_pas,holter_pad,holter_pam,holter_pulso,monitor_pas,monitor_pad,monitor_pulso,valida,nota,persona
+1,11-11,120.1,75.5,84.8,88.7,120,61,84,si,secuencial ~2 min despues; pulso bajando,P1
+2,11-11,121.9,70.5,76.1,84.2,118,69,76,si,secuencial,P1
+3,11-11,117.5,60.2,88.1,80.5,99,59,65,si,secuencial; el monitor bajo 19 mmHg en 4 min,P1
+4,13-11,117.4,75.1,90.2,64.2,119,76,60,si,mejor par,P1
+5,13-11,96.2,70.0,79.5,77.4,98,48,70,no,el brazo se apreto al llegar al objetivo (pico real de 249 mmHg); corte en un 180 falso,P1

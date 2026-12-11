@@ -1,0 +1,7 @@
+node_modules/
+package-lock.json
+sim.bin
+simular_cuidador
+simular_cuidador.exe
+reporte.bin
+sim_auto.bin

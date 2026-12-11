@@ -1,0 +1,3 @@
+{"v_bateria": 7.4, "capacidad_mah": 2000,
+ "base_ma": null, "ble_conectado_extra_ma": null, "bomba_extra_ma": null,
+ "purga_extra_ma": null, "bloqueo_extra_ma": null, "oled_extra_ma": null, "led_extra_ma": null}

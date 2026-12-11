@@ -1,0 +1,29 @@
+Resumen de D:\u\semestre10\capstone\holter\mediciones\cpu_240
+  #tamanos qrs_estado_t=2060 fc_estado_t=100 calidad_estado_t=2 alarmas_t=124 bloque_t=532
+  #heap total=372240
+  #cebar 1023 us (primera muestra tras reiniciar, a 240 MHz)
+  #cebar 919 us (primera muestra tras reiniciar, a 240 MHz)
+  #cebar 919 us (primera muestra tras reiniciar, a 240 MHz)
+  >>> comando 'r'
+  #cebar 983 us (primera muestra tras reiniciar, a 240 MHz)
+  >>> comando 'r'
+  #cebar 919 us (primera muestra tras reiniciar, a 240 MHz)
+  #cebar 919 us (primera muestra tras reiniciar, a 240 MHz)
+  >>> comando 'p'
+  #qrs_percentiles n=43744 p50=26 p90=26 p99=37 p99.9=114 p100=156 (us, a la frecuencia de CPU vigente al medir)
+  primera: #mem inicio heap_libre=345796 heap_min=340300 bloque_max=110580 stack_loop_libre=6652
+  última:  #mem  heap_libre=345432 heap_min=339992 bloque_max=110580 stack_loop_libre=6044
+
+  CPU 240 MHz — 177 s
+    qrs_step() por muestra     prom     27.08 µs   máx    156.10 µs
+    lectura AD8232 por muestra prom    141.83 µs   máx    417.20 µs
+    fc_calcular() por segundo  prom     23.41 µs   máx     45.30 µs
+    calidad+alarmas por segundo prom     38.55 µs   máx     65.50 µs
+    bloque ECG (agregar+CRC)   prom    323.92 µs   máx    354.90 µs
+    carga de CPU               prom      4.26 %    máx      4.38 % 
+    peor muestra (adc+qrs máx.)  542.2 µs de 4000 µs de presupuesto (13.6 %)
+    intervalo entre muestras     mín 3999 µs, máx 4001 µs, desv. media 0.6 µs, atrasos 0
+
+  fs real (regresión de n vs. hora del PC, 178 puntos en 178 s):
+    249.9879 Hz ± 0.0019  →  -48 ppm ± 8 ppm  (≈ -4.2 s/día); residuo máx. 12 ms
+    (para la deriva del cristal conviene una captura de ≥ 10 min)

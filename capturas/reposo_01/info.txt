@@ -1,0 +1,6 @@
+inicio: 2026-09-19 16:57:04
+puerto: COM4 @ 921600
+muestras: 7500 (30.0 s a 250 Hz)
+latidos: 38
+muestras perdidas: 0
+líneas descartadas: 1

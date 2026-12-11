@@ -1,0 +1,846 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+E (350) esp_core_dump_flash: Core dump �W check failed:
+Calculated checksum='03ccd226'
+Image checksum='ffffffff'
+
+#Holter V6 · portátil integrada (presión automática)
+#comandos: m métricas · s microSD · b batería · p medir presión · t tara · a abortar presión · c CSV de presión · n sesión nueva
+[   548][E][sd_diskio.cpp:199] sdCommand(): Card Failed! cmd: 0x00
+[   555][E][sd_diskio.cpp:806] sdcard_mount(): f_mount failed: (3) The physical drive cannot work
+[   864][E][sd_diskio.cpp:199] sdCommand(): Card Failed! cmd: 0x00
+#sd sin tarjeta (¿cableado, formato FAT32?) — solo en vivo, sesión 42557
+#presión automática: bomba a fondo hasta 180 mmHg · bloqueo del pitutito en GPIO26
+#presión: tara inicial — la manguera debe estar DESCONECTADA
+#oled lista (apagada hasta que haya una alarma)
+#portátil V5 lista: sizeof(cadena_t)=7944, heap libre 114700
+[1 s] adquisición de ECG | FC (inválida) 0.0 | calidad desconectado | alarmas 0 | PA tarando (13/s) | bat 15.62 V 100 % (pin 3124 mV) | ble anunciando | enviados 0, descartes 0/0
+#presión: tara -600190 cuentas · saturación ~263 mmHg
+[2 s] adquisición de ECG | FC (inválida) 0.0 | calidad desconectado | alarmas 0 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble anunciando | enviados 0, descartes 0/0
+#ble conectado (intervalo 30.00 ms)
+#ble mtu 247
+[3 s] adquisición de ECG | FC (inválida) 0.0 | calidad desconectado | alarmas 0 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 0, descartes 0/3
+[4 s] adquisición de ECG | FC (inválida) 0.0 | calidad desconectado | alarmas 0 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 0, descartes 0/3
+[5 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 3, descartes 0/3
+  alarma id 3 ELECTRODO ACTIVA (prioridad 1, valor 1)
+  FSM: adquisición de ECG -> ALARMA (causa 5)
+[6 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 9, descartes 0/3
+[7 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 12, descartes 0/3
+[8 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 15, descartes 0/3
+[9 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 18, descartes 0/3
+[10 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 21, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (10 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[11 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 24, descartes 0/3
+[12 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 27, descartes 0/3
+[13 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 30, descartes 0/3
+[14 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 33, descartes 0/3
+[15 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 37, descartes 0/3
+[16 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 40, descartes 0/3
+[17 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 43, descartes 0/3
+[18 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 46, descartes 0/3
+[19 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 49, descartes 0/3
+#ctrl el cuidador pide medir la presión
+#presión 1: inflando con la bomba a fondo hasta 180 mmHg
+#presión: inflando (bomba 0/255, purga cerrada, pitutito bloqueado)
+[20 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 2.9 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 52, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (19 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[21 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 4.5 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 55, descartes 0/3
+[22 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 6.0 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 58, descartes 0/3
+[23 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 7.1 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 61, descartes 0/3
+#aviso presión: lectura descartada (crudo -40397 = -18.9 mmHg, la anterior 7.4; van 1)
+#aviso presión: sin lecturas del HX711 hace 504 ms: bomba en PAUSA (7.4 mmHg)
+#aviso presión: solo 5 lecturas/s del HX711 durante la medición (normal ~11)
+[24 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 7.4 mmHg bomba 0 (5/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 64, descartes 0/3
+#aviso presión: lectura descartada (crudo -803021 = 6.9 mmHg, la anterior 7.4; van 2)
+#aviso presión: volvieron las lecturas tras 1024 ms sin datos (6.8 mmHg)
+[25 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 8.3 mmHg bomba 255 (9/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 67, descartes 0/3
+[26 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 9.6 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 70, descartes 0/3
+[27 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 10.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 73, descartes 0/3
+[28 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 12.2 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 76, descartes 0/3
+[29 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 13.6 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 79, descartes 0/3
+[30 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 14.8 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 82, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (19 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[31 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 17.3 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 85, descartes 0/3
+[32 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 19.3 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 89, descartes 0/3
+#aviso presión: lectura descartada (crudo -4327937 = 126.0 mmHg, la anterior 19.4; van 3)
+[33 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 21.3 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 92, descartes 0/3
+[34 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 23.3 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 95, descartes 0/3
+[35 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 24.9 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 98, descartes 0/3
+[36 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 26.9 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 101, descartes 0/3
+[37 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 29.3 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 104, descartes 0/3
+[38 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 31.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 107, descartes 0/3
+[39 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 34.5 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 110, descartes 0/3
+[40 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 37.0 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 113, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (19 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[41 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 39.9 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 116, descartes 0/3
+[42 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 42.8 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 119, descartes 0/3
+[43 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 46.0 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 123, descartes 0/3
+#aviso presión: lectura descartada (crudo -8045013 = 251.6 mmHg, la anterior 47.4; van 4)
+#aviso presión: sin lecturas del HX711 hace 504 ms: bomba en PAUSA (47.4 mmHg)
+#aviso presión: lectura descartada (crudo -40316 = -18.9 mmHg, la anterior 47.4; van 5)
+#aviso presión: solo 7 lecturas/s del HX711 durante la medición (normal ~11)
+[44 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 47.4 mmHg bomba 0 (7/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 126, descartes 0/3
+#aviso presión: lectura descartada (crudo -2022271 = 48.1 mmHg, la anterior 47.4; van 6)
+#aviso presión: volvieron las lecturas tras 1108 ms sin datos (47.9 mmHg)
+#aviso presión: solo 7 lecturas/s del HX711 durante la medición (normal ~11)
+[45 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 49.9 mmHg bomba 255 (7/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 129, descartes 0/3
+[46 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 53.5 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 132, descartes 0/3
+[47 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 56.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 135, descartes 0/3
+[48 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 60.3 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 138, descartes 0/3
+[49 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 64.0 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 141, descartes 0/3
+[50 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 67.7 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 144, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (19 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[51 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 71.1 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 147, descartes 0/3
+[52 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 74.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 150, descartes 0/3
+[53 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 77.8 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 153, descartes 0/3
+[54 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 81.3 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 156, descartes 0/3
+[55 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 84.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 160, descartes 0/3
+[56 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 88.0 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 163, descartes 0/3
+[57 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 91.5 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 166, descartes 0/3
+[58 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 94.5 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 169, descartes 0/3
+[59 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 97.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 172, descartes 0/3
+[60 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 100.8 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 175, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (19 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[61 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 103.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 178, descartes 0/3
+[62 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 106.4 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 181, descartes 0/3
+[63 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 109.0 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 184, descartes 0/3
+[64 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 111.3 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 187, descartes 0/3
+[65 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 113.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 191, descartes 0/3
+[66 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 116.0 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 194, descartes 0/3
+[67 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 118.4 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 197, descartes 0/3
+[68 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 120.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 200, descartes 0/3
+[69 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 122.9 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 203, descartes 0/3
+[70 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 124.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 206, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (19 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[71 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 126.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 209, descartes 0/3
+[72 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 128.9 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 212, descartes 0/3
+[73 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 130.6 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 215, descartes 0/3
+[74 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 132.4 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 218, descartes 0/3
+[75 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 134.2 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 221, descartes 0/3
+[76 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 135.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 225, descartes 0/3
+[77 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 137.3 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 228, descartes 0/3
+[78 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 138.9 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 231, descartes 0/3
+[79 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 140.3 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 234, descartes 0/3
+[80 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 141.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 237, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (19 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[81 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 143.2 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 240, descartes 0/3
+[82 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 144.6 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 243, descartes 0/3
+[83 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 145.9 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 246, descartes 0/3
+[84 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 147.2 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 249, descartes 0/3
+[85 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 148.4 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 252, descartes 0/3
+[86 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 149.7 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 255, descartes 0/3
+[87 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 150.9 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 259, descartes 0/3
+[88 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 152.0 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 262, descartes 0/3
+[89 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 152.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 265, descartes 0/3
+[90 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 153.9 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 268, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (19 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[91 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 155.1 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 271, descartes 0/3
+[92 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 156.1 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 274, descartes 0/3
+[93 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 157.2 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 277, descartes 0/3
+[94 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 158.1 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 280, descartes 0/3
+[95 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 159.1 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 283, descartes 0/3
+#aviso presión: lectura descartada (crudo -81834 = -17.5 mmHg, la anterior 159.2; van 7)
+#aviso presión: sin lecturas del HX711 hace 504 ms: bomba en PAUSA (159.2 mmHg)
+#aviso presión: solo 3 lecturas/s del HX711 durante la medición (normal ~11)
+[96 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 159.2 mmHg bomba 0 (3/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 286, descartes 0/3
+#aviso presión: lectura descartada (crudo -5321184 = 159.5 mmHg, la anterior 159.2; van 8)
+#aviso presión: volvieron las lecturas tras 1024 ms sin datos (159.4 mmHg)
+[97 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 160.1 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 289, descartes 0/3
+[98 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 161.4 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 292, descartes 0/3
+[99 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 162.4 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 296, descartes 0/3
+[100 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 163.3 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 299, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (19 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[101 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 164.1 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 302, descartes 0/3
+[102 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 165.0 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 305, descartes 0/3
+[103 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 165.8 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 308, descartes 0/3
+[104 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 166.6 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 311, descartes 0/3
+[105 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 167.4 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 314, descartes 0/3
+[106 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 168.1 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 317, descartes 0/3
+[107 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 168.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 320, descartes 0/3
+[108 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 169.6 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 323, descartes 0/3
+[109 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 170.4 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 326, descartes 0/3
+#ABORTO medición 1 | motivo=tiempo_inflado (no llego al objetivo a tiempo (fuga, bomba debil o bloqueo abierto)) | estaba=inflando | p=171.0 mmHg (max 171.0, objetivo 180, sobrepresion 250) | a los 90.1 s del inicio | lecturas: 1004 guardadas, 8 descartadas, 6 huecos > 300 ms | ultima lectura hace 0 ms | HX711 11 lecturas/s (seg. anterior) | bomba 255/255, purga cerrada, pitutito bloqueado | batería 15.62 V (pin 3124 mV)
+#presión 1: sin resultado (código 3, abortada: no llego al objetivo a tiempo (fuga, bomba debil o bloqueo abierto))
+#presión: purgando (bomba 0/255, purga ABIERTA, pitutito conectado)
+[110 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 140.7 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 331, descartes 0/3
+  EV_PRESION id 6 código 3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[111 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 58.9 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 336, descartes 0/3
+[112 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 27.7 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 339, descartes 0/3
+[113 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 16.7 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 342, descartes 0/3
+[114 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 11.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 345, descartes 0/3
+#presión: lista para otra medición
+[115 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 8.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 348, descartes 0/3
+[116 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 6.4 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 351, descartes 0/3
+[117 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 5.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 354, descartes 0/3
+#presión: reposo (bomba 0/255, purga ABIERTA, pitutito conectado)
+[118 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 4.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 357, descartes 0/3
+[119 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 3.7 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 360, descartes 0/3
+[120 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 3.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 363, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[121 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 2.9 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 366, descartes 0/3
+[122 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 4.8 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 369, descartes 0/3
+[123 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 14.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 372, descartes 0/3
+[124 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 4.8 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 375, descartes 0/3
+[125 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 13.6 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 378, descartes 0/3
+[126 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 9.4 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 381, descartes 0/3
+[127 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 1.5 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 384, descartes 0/3
+[128 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 7.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 387, descartes 0/3
+[129 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 1.7 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 390, descartes 0/3
+[130 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.4 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 393, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[131 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 396, descartes 0/3
+[132 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 1.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 399, descartes 0/3
+[133 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 402, descartes 0/3
+[134 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 405, descartes 0/3
+[135 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 408, descartes 0/3
+[136 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 411, descartes 0/3
+[137 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 414, descartes 0/3
+[138 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 417, descartes 0/3
+[139 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.8 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 420, descartes 0/3
+[140 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 423, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[141 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 6.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 426, descartes 0/3
+[142 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 5.3 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 429, descartes 0/3
+[143 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 1.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 432, descartes 0/3
+[144 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.3 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 435, descartes 0/3
+[145 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.4 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 438, descartes 0/3
+[146 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 2.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 441, descartes 0/3
+[147 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 1.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 444, descartes 0/3
+[148 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.7 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 447, descartes 0/3
+#ctrl el cuidador pide medir la presión
+#presión 2: inflando con la bomba a fondo hasta 180 mmHg
+#presión: inflando (bomba 0/255, purga cerrada, pitutito bloqueado)
+[149 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 1.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 450, descartes 0/3
+#aviso presión: lectura descartada (crudo -5661665 = 171.1 mmHg, la anterior 3.0; van 1)
+#aviso presión: sin lecturas del HX711 hace 504 ms: bomba en PAUSA (3.0 mmHg)
+#aviso presión: lectura descartada (crudo -81377 = -17.5 mmHg, la anterior 3.0; van 2)
+#aviso presión: solo 7 lecturas/s del HX711 durante la medición (normal ~11)
+[150 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 3.0 mmHg bomba 0 (7/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 453, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+#aviso presión: lectura descartada (crudo -689876 = 3.0 mmHg, la anterior 3.0; van 3)
+#aviso presión: volvieron las lecturas tras 1112 ms sin datos (2.9 mmHg)
+#aviso presión: solo 7 lecturas/s del HX711 durante la medición (normal ~11)
+[151 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 5.4 mmHg bomba 255 (7/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 456, descartes 0/3
+#aviso presión: lectura descartada (crudo -73109 = -17.8 mmHg, la anterior 5.4; van 4)
+#aviso presión: sin lecturas del HX711 hace 504 ms: bomba en PAUSA (5.4 mmHg)
+#aviso presión: lectura descartada (crudo -740244 = 4.7 mmHg, la anterior 5.4; van 5)
+#aviso presión: volvieron las lecturas tras 1024 ms sin datos (4.7 mmHg)
+#aviso presión: solo 3 lecturas/s del HX711 durante la medición (normal ~11)
+[152 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 4.7 mmHg bomba 255 (3/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 459, descartes 0/3
+[153 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 7.2 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 462, descartes 0/3
+[154 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 11.0 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 465, descartes 0/3
+����������������������������������������������������������������55 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 16.0 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 468, descartes 0/3
+[156 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 22.0 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 471, descartes 0/3
+[157 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 29.4 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 474, descartes 0/3
+[158 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 39.1 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 477, descartes 0/3
+[159 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 47.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 480, descartes 0/3
+[160 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 57.4 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 483, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[161 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 66.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 486, descartes 0/3
+[162 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 76.6 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 490, descartes 0/3
+[163 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 84.6 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 493, descartes 0/3
+#aviso presión: lectura descartada (crudo -39852 = -18.9 mmHg, la anterior 88.4; van 6)
+#aviso presión: sin lecturas del HX711 hace 504 ms: bomba en PAUSA (88.4 mmHg)
+#aviso presión: solo 6 lecturas/s del HX711 durante la medición (normal ~11)
+[164 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 88.4 mmHg bomba 0 (6/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 496, descartes 0/3
+#aviso presión: lectura descartada (crudo -3317590 = 91.8 mmHg, la anterior 88.4; van 7)
+#aviso presión: volvieron las lecturas tras 1024 ms sin datos (91.1 mmHg)
+[165 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 95.5 mmHg bomba 255 (9/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 499, descartes 0/3
+[166 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 101.3 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 502, descartes 0/3
+[167 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 107.8 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 505, descartes 0/3
+#aviso presión: lectura descartada (crudo -76352 = -17.7 mmHg, la anterior 107.8; van 8)
+#aviso presión: sin lecturas del HX711 hace 504 ms: bomba en PAUSA (107.8 mmHg)
+#aviso presión: lectura descartada (crudo -3930688 = 112.6 mmHg, la anterior 107.8; van 9)
+#aviso presión: volvieron las lecturas tras 1024 ms sin datos (111.5 mmHg)
+#aviso presión: solo 3 lecturas/s del HX711 durante la medición (normal ~11)
+[168 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 111.5 mmHg bomba 255 (3/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 508, descartes 0/3
+[169 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 116.2 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 511, descartes 0/3
+[170 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 122.3 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 514, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[171 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 128.5 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 517, descartes 0/3
+[172 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 132.2 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 520, descartes 0/3
+[173 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 136.8 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 523, descartes 0/3
+[174 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 140.4 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 526, descartes 0/3
+[175 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 144.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 530, descartes 0/3
+[176 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 147.4 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 533, descartes 0/3
+[177 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 151.3 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 536, descartes 0/3
+[178 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 154.1 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 539, descartes 0/3
+[179 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 157.3 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 542, descartes 0/3
+[180 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 159.6 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 545, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[181 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 161.9 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 548, descartes 0/3
+[182 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 164.6 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 551, descartes 0/3
+[183 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 167.2 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 554, descartes 0/3
+[184 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 168.6 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 557, descartes 0/3
+[185 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 170.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 560, descartes 0/3
+[186 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 172.9 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 564, descartes 0/3
+[187 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 174.9 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 567, descartes 0/3
+[188 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 177.0 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 570, descartes 0/3
+[189 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 178.7 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 573, descartes 0/3
+#presión: 180 mmHg alcanzados en 41.1 s, bomba apagada
+#presión: desinflando (bomba 0/255, purga cerrada, pitutito conectado)
+[190 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 180.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 576, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+#presión: desinflando desde 180.4 mmHg, no mover el brazo
+[191 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 170.5 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 579, descartes 0/3
+[192 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 163.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 582, descartes 0/3
+[193 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 155.6 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 585, descartes 0/3
+[194 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 149.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 588, descartes 0/3
+[195 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 142.5 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 591, descartes 0/3
+[196 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 136.6 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 595, descartes 0/3
+[197 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 130.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 598, descartes 0/3
+[198 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 125.7 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 601, descartes 0/3
+[199 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 119.9 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 604, descartes 0/3
+[200 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 117.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 607, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[201 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 110.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 610, descartes 0/3
+[202 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 106.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 613, descartes 0/3
+[203 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 103.4 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 616, descartes 0/3
+[204 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 97.4 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 619, descartes 0/3
+[205 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 96.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 622, descartes 0/3
+[206 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 91.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 625, descartes 0/3
+[207 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 87.8 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 629, descartes 0/3
+[208 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 84.5 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 632, descartes 0/3
+[209 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 82.8 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 635, descartes 0/3
+[210 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 80.3 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 638, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[211 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 77.8 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 641, descartes 0/3
+[212 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 74.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 644, descartes 0/3
+[213 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 73.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 647, descartes 0/3
+[214 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 69.9 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 650, descartes 0/3
+[215 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 68.7 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 653, descartes 0/3
+[216 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 65.9 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 656, descartes 0/3
+[217 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 64.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 659, descartes 0/3
+[218 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 62.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 663, descartes 0/3
+[219 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 60.6 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 666, descartes 0/3
+[220 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 59.4 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 669, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[221 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 56.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 672, descartes 0/3
+[222 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 54.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 675, descartes 0/3
+[223 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 52.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 678, descartes 0/3
+[224 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 50.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 681, descartes 0/3
+[225 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 48.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 684, descartes 0/3
+[226 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 47.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 687, descartes 0/3
+[227 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 45.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 690, descartes 0/3
+[228 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 43.9 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 693, descartes 0/3
+[229 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 41.7 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 697, descartes 0/3
+[230 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 40.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 700, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[231 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 38.4 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 703, descartes 0/3
+[232 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 37.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 706, descartes 0/3
+[233 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 35.4 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 709, descartes 0/3
+[234 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 34.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 712, descartes 0/3
+[235 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 32.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 715, descartes 0/3
+[236 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 31.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 718, descartes 0/3
+[237 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 30.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 721, descartes 0/3
+#presión: purgando (bomba 0/255, purga ABIERTA, pitutito conectado)
+# OSC codigo=ok PAS=125.0 PAD=85.7 PAM=92.3 pulso=90.3 latidos=69 rechazados=0 irregularidad=0.026 tasa=2.96 fs=11.532 segmento=441-978 t_calculo_ms=19.8
+#presión 2: 125/86 mmHg (PAM 92), FC 90, 69 oscilaciones
+[238 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 16.6 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 725, descartes 0/3
+  EV_PRESION id 7 código 0
+#presión: lista para otra medición
+[239 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 8.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 730, descartes 0/3
+#presión: reposo (bomba 0/255, purga ABIERTA, pitutito conectado)
+[240 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 4.7 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 733, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[241 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 3.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 736, descartes 0/3
+[242 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 2.3 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 739, descartes 0/3
+[243 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 1.8 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 742, descartes 0/3
+[244 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 1.4 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 745, descartes 0/3
+[245 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 1.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 748, descartes 0/3
+[246 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.9 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 751, descartes 0/3
+[247 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.7 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 754, descartes 0/3
+[248 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.5 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 757, descartes 0/3
+[249 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.4 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 760, descartes 0/3
+[250 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.3 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 763, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[251 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 766, descartes 0/3
+[252 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 769, descartes 0/3
+[253 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 772, descartes 0/3
+[254 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 775, descartes 0/3
+[255 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 778, descartes 0/3
+[256 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 781, descartes 0/3
+[257 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 784, descartes 0/3
+[258 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 787, descartes 0/3
+[259 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 790, descartes 0/3
+[260 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 793, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[261 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 796, descartes 0/3
+����������������������������������������������������������������262 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 799, descartes 0/3
+[263 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 802, descartes 0/3
+[264 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 806, descartes 0/3
+[265 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 809, descartes 0/3
+[266 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 812, descartes 0/3
+[267 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 815, descartes 0/3
+[268 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 818, descartes 0/3
+[269 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 821, descartes 0/3
+[270 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.4 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 824, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[271 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.7 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 827, descartes 0/3
+[272 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.4 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 830, descartes 0/3
+[273 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.4 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 833, descartes 0/3
+[274 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 836, descartes 0/3
+[275 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 839, descartes 0/3
+[276 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 842, descartes 0/3
+[277 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 845, descartes 0/3
+[278 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 849, descartes 0/3
+[279 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 852, descartes 0/3
+[280 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 855, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+#ctrl el cuidador pide medir la presión
+#presión 3: inflando con la bomba a fondo hasta 180 mmHg
+#presión: inflando (bomba 0/255, purga cerrada, pitutito bloqueado)
+[281 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 3.8 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 858, descartes 0/3
+[282 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 5.6 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 861, descartes 0/3
+[283 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 10.1 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 864, descartes 0/3
+[284 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 9.9 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 867, descartes 0/3
+[285 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 13.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 870, descartes 0/3
+[286 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 19.3 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 873, descartes 0/3
+[287 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 26.3 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 876, descartes 0/3
+[288 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 34.2 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 879, descartes 0/3
+[289 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 45.0 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 882, descartes 0/3
+[290 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 55.4 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 885, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[291 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 65.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 888, descartes 0/3
+[292 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 75.9 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 892, descartes 0/3
+[293 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 84.2 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 895, descartes 0/3
+[294 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 92.5 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 898, descartes 0/3
+[295 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 99.5 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 901, descartes 0/3
+[296 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 105.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 904, descartes 0/3
+[297 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 112.2 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 907, descartes 0/3
+[298 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 117.2 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 910, descartes 0/3
+[299 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 124.1 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 913, descartes 0/3
+[300 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 127.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 916, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[301 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 132.2 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 919, descartes 0/3
+[302 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 137.3 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 923, descartes 0/3
+[303 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 140.3 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 926, descartes 0/3
+[304 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 143.6 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 929, descartes 0/3
+[305 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 146.4 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 932, descartes 0/3
+[306 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 149.5 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 935, descartes 0/3
+[307 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 152.2 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 938, descartes 0/3
+[308 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 154.9 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 941, descartes 0/3
+[309 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 157.4 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 944, descartes 0/3
+[310 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 160.2 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 947, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[311 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 162.2 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 950, descartes 0/3
+[312 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 164.4 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 953, descartes 0/3
+[313 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 166.4 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 957, descartes 0/3
+[314 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 168.2 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 960, descartes 0/3
+[315 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 169.9 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 963, descartes 0/3
+[316 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 171.5 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 966, descartes 0/3
+[317 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 173.3 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 969, descartes 0/3
+[318 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 174.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 972, descartes 0/3
+[319 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 176.9 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 975, descartes 0/3
+[320 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 178.4 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 978, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[321 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 179.7 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 981, descartes 0/3
+#presión: 180 mmHg alcanzados en 40.9 s, bomba apagada
+#presión: desinflando (bomba 0/255, purga cerrada, pitutito conectado)
+#presión: desinflando desde 180.3 mmHg, no mover el brazo
+[322 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 173.8 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 984, descartes 0/3
+[323 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 165.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 987, descartes 0/3
+[324 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 157.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 991, descartes 0/3
+[325 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 150.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 994, descartes 0/3
+[326 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 143.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 997, descartes 0/3
+[327 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 136.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1000, descartes 0/3
+[328 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 131.7 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1003, descartes 0/3
+[329 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 125.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1006, descartes 0/3
+[330 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 119.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1009, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[331 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 114.9 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1012, descartes 0/3
+[332 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 109.6 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1015, descartes 0/3
+[333 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 105.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1018, descartes 0/3
+[334 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 100.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1021, descartes 0/3
+[335 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 97.6 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1025, descartes 0/3
+[336 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 93.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1028, descartes 0/3
+[337 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 89.7 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1031, descartes 0/3
+[338 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 86.9 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1034, descartes 0/3
+[339 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 82.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1037, descartes 0/3
+[340 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 79.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1040, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[341 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 76.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1043, descartes 0/3
+[342 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 74.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1046, descartes 0/3
+[343 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 70.6 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1049, descartes 0/3
+[344 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 68.7 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1052, descartes 0/3
+[345 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 65.9 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1055, descartes 0/3
+[346 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 64.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1059, descartes 0/3
+[347 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 62.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1062, descartes 0/3
+[348 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 59.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1065, descartes 0/3
+[349 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 58.7 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1068, descartes 0/3
+[350 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 56.6 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1071, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[351 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 54.5 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1074, descartes 0/3
+[352 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 53.7 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1077, descartes 0/3
+[353 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 51.4 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1080, descartes 0/3
+[354 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 50.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1083, descartes 0/3
+[355 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 48.9 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1086, descartes 0/3
+[356 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 46.7 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1089, descartes 0/3
+[357 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 45.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1093, descartes 0/3
+[358 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 43.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1096, descartes 0/3
+[359 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 41.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1099, descartes 0/3
+[360 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 39.6 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1102, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[361 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 38.3 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1105, descartes 0/3
+[362 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 36.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1108, descartes 0/3
+[363 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 35.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1111, descartes 0/3
+[364 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 34.4 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1114, descartes 0/3
+[365 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 32.7 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1117, descartes 0/3
+[366 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 31.4 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1120, descartes 0/3
+[367 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 30.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1124, descartes 0/3
+#presión: purgando (bomba 0/255, purga ABIERTA, pitutito conectado)
+# OSC codigo=ok PAS=116.2 PAD=75.0 PAM=81.3 pulso=95.8 latidos=68 rechazados=0 irregularidad=0.033 tasa=2.99 fs=11.530 segmento=483-1000 t_calculo_ms=15.4
+#presión 3: 116/75 mmHg (PAM 81), FC 96, 68 oscilaciones
+[368 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 11.9 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1128, descartes 0/3
+  EV_PRESION id 10 código 0
+#presión: lista para otra medición
+[369 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 6.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1133, descartes 0/3
+#presión: reposo (bomba 0/255, purga ABIERTA, pitutito conectado)
+[370 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 4.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1136, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[371 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 2.9 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1139, descartes 0/3
+[372 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 2.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1142, descartes 0/3
+[373 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 1.6 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1145, descartes 0/3
+[374 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 1.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1148, descartes 0/3
+[375 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 1.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1151, descartes 0/3
+[376 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1154, descartes 0/3
+[377 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.7 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1157, descartes 0/3
+[378 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 1.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1160, descartes 0/3
+[379 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1163, descartes 0/3
+[380 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1166, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[381 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1169, descartes 0/3
+[382 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1172, descartes 0/3
+[383 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1175, descartes 0/3
+[384 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1178, descartes 0/3
+[385 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1181, descartes 0/3
+[386 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1184, descartes 0/3
+[387 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1187, descartes 0/3
+[388 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1190, descartes 0/3
+[389 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1193, descartes 0/3
+[390 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1196, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[391 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1199, descartes 0/3
+[392 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1202, descartes 0/3
+[393 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1205, descartes 0/3
+[394 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1208, descartes 0/3
+[395 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1211, descartes 0/3
+[396 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1214, descartes 0/3
+[397 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1217, descartes 0/3
+[398 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1220, descartes 0/3
+[399 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1223, descartes 0/3
+[400 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1226, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[401 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1229, descartes 0/3
+[402 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1232, descartes 0/3
+[403 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1235, descartes 0/3
+[404 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1238, descartes 0/3
+[405 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1241, descartes 0/3
+[406 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1244, descartes 0/3
+[407 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1247, descartes 0/3
+[408 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1250, descartes 0/3
+[409 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1253, descartes 0/3
+[410 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1256, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[411 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1259, descartes 0/3
+[412 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1262, descartes 0/3
+[413 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1265, descartes 0/3
+[414 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1268, descartes 0/3
+[415 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1271, descartes 0/3
+[416 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1274, descartes 0/3
+[417 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1277, descartes 0/3
+[418 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1280, descartes 0/3
+[419 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1283, descartes 0/3
+[420 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1286, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[421 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1289, descartes 0/3
+[422 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1292, descartes 0/3
+[423 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1295, descartes 0/3
+[424 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1298, descartes 0/3
+[425 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1301, descartes 0/3
+[426 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1304, descartes 0/3
+[427 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1307, descartes 0/3
+[428 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1310, descartes 0/3
+[429 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1313, descartes 0/3
+[430 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1316, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[431 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1319, descartes 0/3
+[432 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1322, descartes 0/3
+[433 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1325, descartes 0/3
+[434 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1328, descartes 0/3
+[435 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1331, descartes 0/3
+[436 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1334, descartes 0/3
+[437 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1337, descartes 0/3
+[438 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1340, descartes 0/3
+[439 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1343, descartes 0/3
+[440 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1346, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[441 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1349, descartes 0/3
+[442 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1352, descartes 0/3
+[443 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1355, descartes 0/3
+[444 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1358, descartes 0/3
+[445 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1361, descartes 0/3
+[446 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1364, descartes 0/3
+[447 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1367, descartes 0/3
+[448 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1370, descartes 0/3
+[449 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1373, descartes 0/3
+[450 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1376, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[451 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1379, descartes 0/3
+[452 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1382, descartes 0/3
+[453 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1385, descartes 0/3
+[454 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1388, descartes 0/3
+[455 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1391, descartes 0/3
+[456 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1394, descartes 0/3
+[457 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1397, descartes 0/3
+[458 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1400, descartes 0/3
+[459 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1403, descartes 0/3
+[460 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1406, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[461 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1409, descartes 0/3
+[462 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1412, descartes 0/3
+[463 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1415, descartes 0/3
+[464 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1418, descartes 0/3
+[465 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.5 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1421, descartes 0/3
+[466 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 1.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1424, descartes 0/3
+[467 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1427, descartes 0/3
+[468 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.7 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1430, descartes 0/3
+[469 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.4 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1433, descartes 0/3
+[470 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1436, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[471 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1439, descartes 0/3
+[472 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1442, descartes 0/3
+[473 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1445, descartes 0/3
+[474 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1448, descartes 0/3
+[475 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1451, descartes 0/3
+[476 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1454, descartes 0/3
+[477 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1457, descartes 0/3
+[478 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1460, descartes 0/3
+[479 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1463, descartes 0/3
+[480 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1466, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[481 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1469, descartes 0/3
+[482 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1472, descartes 0/3
+[483 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1475, descartes 0/3
+[484 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo -0.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1478, descartes 0/3
+#ctrl el cuidador pide medir la presión
+#presión 4: inflando con la bomba a fondo hasta 180 mmHg
+#presión: inflando (bomba 0/255, purga cerrada, pitutito bloqueado)
+[485 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 2.1 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1481, descartes 0/3
+[486 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 3.2 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1484, descartes 0/3
+[487 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 4.3 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1487, descartes 0/3
+[488 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 5.8 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1490, descartes 0/3
+[489 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 8.7 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1493, descartes 0/3
+[490 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 12.1 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1496, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[491 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 15.5 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1499, descartes 0/3
+[492 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 21.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1502, descartes 0/3
+[493 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 30.3 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1505, descartes 0/3
+#aviso presión: lectura descartada (crudo -81237 = -17.5 mmHg, la anterior 31.5; van 1)
+#aviso presión: sin lecturas del HX711 hace 504 ms: bomba en PAUSA (31.5 mmHg)
+#aviso presión: lectura descartada (crudo -1636876 = 35.0 mmHg, la anterior 31.5; van 2)
+#aviso presión: solo 3 lecturas/s del HX711 durante la medición (normal ~11)
+[494 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 31.5 mmHg bomba 0 (3/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1508, descartes 0/3
+#aviso presión: volvieron las lecturas tras 1024 ms sin datos (35.1 mmHg)
+[495 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 43.4 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1511, descartes 0/3
+[496 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 54.3 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1515, descartes 0/3
+[497 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 63.8 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1518, descartes 0/3
+[498 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 71.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1521, descartes 0/3
+[499 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 76.9 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1524, descartes 0/3
+[500 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 92.9 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1527, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[501 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 100.6 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1530, descartes 0/3
+[502 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 106.8 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1533, descartes 0/3
+[503 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 112.6 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1536, descartes 0/3
+[504 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 118.4 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1539, descartes 0/3
+[505 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 124.0 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1542, descartes 0/3
+#aviso presión: lectura descartada (crudo -395033 = -6.9 mmHg, la anterior 124.6; van 3)
+#aviso presión: sin lecturas del HX711 hace 504 ms: bomba en PAUSA (124.6 mmHg)
+#aviso presión: lectura descartada (crudo -80439 = -17.6 mmHg, la anterior 124.6; van 4)
+#aviso presión: solo 5 lecturas/s del HX711 durante la medición (normal ~11)
+[506 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 124.6 mmHg bomba 0 (5/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1545, descartes 0/3
+#aviso presión: lectura descartada (crudo -4343132 = 126.5 mmHg, la anterior 124.6; van 5)
+#aviso presión: volvieron las lecturas tras 1112 ms sin datos (126.4 mmHg)
+[507 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 129.3 mmHg bomba 255 (10/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1548, descartes 0/3
+[508 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 134.0 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1552, descartes 0/3
+[509 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 137.7 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1555, descartes 0/3
+[510 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 141.5 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1558, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[511 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 144.4 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1561, descartes 0/3
+[512 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 147.9 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1564, descartes 0/3
+[513 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 151.4 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1567, descartes 0/3
+[514 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 154.0 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1570, descartes 0/3
+[515 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 156.9 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1573, descartes 0/3
+[516 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 159.2 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1576, descartes 0/3
+[517 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 161.6 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1579, descartes 0/3
+[518 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 164.0 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1582, descartes 0/3
+[519 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 166.0 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1586, descartes 0/3
+[520 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 168.0 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1589, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[521 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 169.7 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1592, descartes 0/3
+[522 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 171.6 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1595, descartes 0/3
+[523 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 173.2 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1598, descartes 0/3
+[524 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 175.5 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1601, descartes 0/3
+[525 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 177.0 mmHg bomba 255 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1604, descartes 0/3
+[526 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA inflando 179.1 mmHg bomba 255 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1607, descartes 0/3
+#presión: 180 mmHg alcanzados en 42.4 s, bomba apagada
+#presión: desinflando (bomba 0/255, purga cerrada, pitutito conectado)
+#presión: desinflando desde 180.1 mmHg, no mover el brazo
+[527 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 176.6 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1610, descartes 0/3
+[528 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 168.4 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1613, descartes 0/3
+[529 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 161.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1616, descartes 0/3
+[530 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 153.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1620, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[531 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 147.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1623, descartes 0/3
+[532 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 141.3 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1626, descartes 0/3
+[533 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 135.4 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1629, descartes 0/3
+[534 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 129.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1632, descartes 0/3
+[535 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 124.3 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1635, descartes 0/3
+[536 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 120.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1638, descartes 0/3
+[537 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 114.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1641, descartes 0/3
+[538 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 109.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1644, descartes 0/3
+[539 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 105.3 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1647, descartes 0/3
+[540 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 101.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1650, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[541 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 96.4 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1654, descartes 0/3
+[542 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 95.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1657, descartes 0/3
+[543 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 90.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1660, descartes 0/3
+[544 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 87.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1663, descartes 0/3
+[545 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 83.6 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1666, descartes 0/3
+[546 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 81.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1669, descartes 0/3
+[547 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 76.6 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1672, descartes 0/3
+[548 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 74.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1675, descartes 0/3
+[549 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 71.9 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1678, descartes 0/3
+[550 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 68.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1681, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[551 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 66.7 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1684, descartes 0/3
+[552 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 66.5 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1688, descartes 0/3
+[553 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 65.4 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1691, descartes 0/3
+[554 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 62.4 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1694, descartes 0/3
+[555 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 60.4 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1697, descartes 0/3
+[556 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 58.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1700, descartes 0/3
+[557 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 56.8 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1703, descartes 0/3
+[558 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 55.2 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1706, descartes 0/3
+[559 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 52.6 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1709, descartes 0/3
+[560 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 51.4 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1712, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[561 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 49.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1715, descartes 0/3
+[562 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 48.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1719, descartes 0/3
+[563 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 46.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1722, descartes 0/3
+[564 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 44.6 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1725, descartes 0/3
+[565 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 43.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1728, descartes 0/3
+[566 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 41.3 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1731, descartes 0/3
+[567 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 39.9 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1734, descartes 0/3
+[568 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 38.0 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1737, descartes 0/3
+[569 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 37.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1740, descartes 0/3
+[570 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 35.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1743, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[571 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 34.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1746, descartes 0/3
+[572 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 33.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1749, descartes 0/3
+[573 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 31.8 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1753, descartes 0/3
+[574 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA desinflando 30.9 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1756, descartes 0/3
+#presión: purgando (bomba 0/255, purga ABIERTA, pitutito conectado)
+# OSC codigo=ok PAS=123.8 PAD=67.8 PAM=76.3 pulso=85.9 latidos=67 rechazados=0 irregularidad=0.055 tasa=2.89 fs=11.531 segmento=477-1022 t_calculo_ms=16.4
+#presión 4: 124/68 mmHg (PAM 76), FC 86, 67 oscilaciones
+[575 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 24.0 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1760, descartes 0/3
+  EV_PRESION id 11 código 0
+#presión: lista para otra medición
+[576 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 9.5 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1765, descartes 0/3
+[577 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA purgando 5.3 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1768, descartes 0/3
+#presión: reposo (bomba 0/255, purga ABIERTA, pitutito conectado)
+[578 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 3.6 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1771, descartes 0/3
+[579 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 2.4 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1774, descartes 0/3
+[580 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 2.3 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1777, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[581 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.7 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1780, descartes 0/3
+[582 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.2 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1783, descartes 0/3
+[583 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.3 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1786, descartes 0/3
+[584 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1789, descartes 0/3
+[585 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1792, descartes 0/3
+[586 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1795, descartes 0/3
+[587 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1798, descartes 0/3
+[588 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1801, descartes 0/3
+[589 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1804, descartes 0/3
+[590 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1807, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[591 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1810, descartes 0/3
+[592 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1813, descartes 0/3
+[593 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1816, descartes 0/3
+[594 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1819, descartes 0/3
+[595 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1822, descartes 0/3
+[596 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1825, descartes 0/3
+[597 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1828, descartes 0/3
+[598 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1831, descartes 0/3
+[599 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1834, descartes 0/3
+[600 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (11/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1837, descartes 0/3
+#sd sin tarjeta (solo en vivo)
+#batería | pin 3124 mV (última lectura) -> 15.620 V instantánea | promedio 15.620 V (20 lecturas) -> 7.81 V por celda | carga 100 % | estado normal | calibración: ganancia 5.0000, offset 0.0 mV | baja < 7.00 V, recupera > 7.20 V
+[601 s] ALARMA | FC (inválida) 0.0 | calidad desconectado | alarmas 1 | PA reposo 0.1 mmHg bomba 0 (12/s) | bat 15.62 V 100 % (pin 3124 mV) | ble conectado | enviados 1840, descartes 0/3

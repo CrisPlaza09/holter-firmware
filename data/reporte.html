@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporte de la sesión — Holter</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra">
+  <h1>Reporte de la sesión</h1>
+  <nav class="navegacion"><a href="index.html">Monitoreo en vivo</a></nav>
+  <p id="estado-reporte" class="enlace" data-estado="buscando">Pidiendo el reporte al nodo cuidador…</p>
+</header>
+
+<main class="reporte">
+  <!-- V11.8: lo guardado en la microSD del cuidador (vivo + histórico recuperado), solo con lo que el
+       cuidador tiene en RAM. El ECG desde la microSD y los tramos con hora se ven en el PC
+       (tools/comparar_tarjetas.py), no aquí: leer la tarjeta desde la página reiniciaba al cuidador. -->
+  <section class="panel panel-ancho" aria-labelledby="t-acum">
+    <h2 id="t-acum">Datos guardados en el nodo cuidador</h2>
+    <p id="a-estado" class="detalle" role="status">Consultando la microSD del cuidador…</p>
+    <p id="a-pendiente" class="detalle"></p>
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead><tr><th>Flujo</th><th>Recibidos</th><th>No existen en la portátil</th><th>Faltan</th><th>Tiempo</th></tr></thead>
+        <tbody id="a-flujos"></tbody>
+      </table>
+    </div>
+    <canvas id="a-cobertura" class="cobertura" aria-label="Cobertura del ECG por segundo de registro"></canvas>
+    <p class="detalle"><span class="muestra m-rec"></span> en la microSD del cuidador
+      <span class="muestra m-aus"></span> no existe en la portátil (reinicio o sin tarjeta)
+      <span class="muestra m-fal"></span> falta por recibir (está en la portátil)</p>
+    <p id="a-tramos" class="detalle"></p>
+  </section>
+
+  <p class="aviso">Lo de abajo es el resumen calculado en vivo por el cuidador (FC, alarmas y presión
+    recibidas mientras estuvo conectado; se reinicia si el cuidador se apaga).</p>
+
+  <section class="paneles">
+    <article class="panel" aria-labelledby="t-sesion">
+      <h2 id="t-sesion">Sesión</h2>
+      <dl class="datos">
+        <dt>Inicio</dt><dd id="r-inicio">--</dd>
+        <dt>Último dato</dt><dd id="r-ultimo">--</dd>
+        <dt>Duración</dt><dd id="r-duracion">--</dd>
+        <dt>Cobertura</dt><dd id="r-cobertura">--</dd>
+        <dt>Enlace</dt><dd id="r-enlace">--</dd>
+        <dt>Batería al inicio</dt><dd id="r-bat-inicio">--</dd>
+        <dt>Batería al final</dt><dd id="r-bat-final">--</dd>
+        <dt>Batería mínima</dt><dd id="r-bat-min">--</dd>
+      </dl>
+    </article>
+
+    <article class="panel" aria-labelledby="t-fc">
+      <h2 id="t-fc">Frecuencia cardíaca</h2>
+      <p class="presion"><span id="r-fc-media">--</span> <small>lpm media</small></p>
+      <dl class="datos">
+        <dt>Mínima</dt><dd id="r-fc-min">--</dd>
+        <dt>Máxima</dt><dd id="r-fc-max">--</dd>
+        <dt>Con FC válida</dt><dd id="r-fc-valida">--</dd>
+      </dl>
+    </article>
+
+    <article class="panel" aria-labelledby="t-calidad">
+      <h2 id="t-calidad">Calidad de señal</h2>
+      <ul id="r-calidad" class="barras"></ul>
+    </article>
+  </section>
+
+  <section class="panel panel-ancho" aria-labelledby="t-tendencia">
+    <h2 id="t-tendencia">Tendencia de la FC por minuto</h2>
+    <canvas id="r-grafico" aria-label="Frecuencia cardíaca media por minuto, con el rango mínimo a máximo"></canvas>
+    <p class="detalle">Línea: media del minuto. Banda: mínima a máxima. Marcas rojas: inicio de alarmas.</p>
+  </section>
+
+  <section class="panel panel-ancho" aria-labelledby="t-r-presion">
+    <h2 id="t-r-presion">Presión arterial</h2>
+    <dl class="datos">
+      <dt>Mediciones</dt><dd id="r-pa-n">--</dd>
+      <dt>Media de las válidas</dt><dd id="r-pa-media">--</dd>
+    </dl>
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead><tr><th>Hora</th><th>PAS/PAD</th><th>PAM</th><th>FC</th><th>Resultado</th></tr></thead>
+        <tbody id="r-presiones"></tbody>
+      </table>
+    </div>
+    <p id="r-sin-presiones" class="detalle">Sin mediciones de presión en la sesión</p>
+  </section>
+
+  <section class="panel panel-ancho" aria-labelledby="t-r-alarmas">
+    <h2 id="t-r-alarmas">Alarmas</h2>
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead><tr><th>Inicio</th><th>Alarma</th><th>Prioridad</th><th>Confirmación</th><th>Término</th></tr></thead>
+        <tbody id="r-alarmas"></tbody>
+      </table>
+    </div>
+    <p id="r-sin-alarmas" class="detalle">Sin alarmas en la sesión</p>
+  </section>
+
+  <p class="acciones">
+    <button id="b-actualizar" type="button">Actualizar</button>
+    <button id="b-csv" type="button" disabled>Descargar CSV por minuto</button>
+    <button id="b-csv-pa" type="button" disabled>Descargar CSV de presión</button>
+    <button id="b-imprimir" type="button">Imprimir</button>
+  </p>
+</main>
+
+<script src="reporte.js"></script>
+<script src="acumulado.js"></script>
+</body>
+</html>
